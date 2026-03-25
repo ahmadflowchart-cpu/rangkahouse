@@ -1,0 +1,397 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Rangka House — Rumah Siap Huni dari 100m²</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=Manrope:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+  :root {
+    --black: #111110; --white: #FAFAF8; --gray-light: #F2F2F0;
+    --gray-mid: #D6D4CF; --gray-dark: #7A7772; --dark-card: #1E1E1C; --radius: 14px;
+  }
+  html { scroll-behavior: smooth; }
+  body { font-family: 'Manrope', sans-serif; background: var(--white); color: var(--black); overflow-x: hidden; }
+
+  /* NAV */
+  nav {
+    position: fixed; top: 0; left: 0; width: 100%; z-index: 100;
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 18px 48px; background: rgba(250,250,248,0.9);
+    backdrop-filter: blur(14px); border-bottom: 1px solid rgba(0,0,0,0.07);
+    transition: box-shadow .3s;
+  }
+  .logo { font-family:'Manrope',sans-serif; font-weight:700; font-size:13px; letter-spacing:.1em; text-transform:uppercase; line-height:1.2; }
+  .logo span { display:block; font-weight:300; }
+  nav ul { list-style:none; display:flex; gap:36px; }
+  nav ul a { text-decoration:none; color:var(--black); font-size:13px; font-weight:500; letter-spacing:.02em; transition:opacity .2s; }
+  nav ul a:hover { opacity:.45; }
+  .nav-right { display:flex; align-items:center; gap:10px; }
+  .btn-outline { padding:10px 22px; border:1.5px solid var(--black); border-radius:100px; background:transparent; font-size:12px; font-weight:600; cursor:pointer; font-family:'Manrope',sans-serif; transition:all .22s; letter-spacing:.04em; }
+  .btn-outline:hover { background:var(--black); color:var(--white); }
+  .btn-phone { padding:10px 20px; background:var(--white); border:1.5px solid var(--gray-mid); border-radius:100px; font-size:12px; font-weight:600; cursor:pointer; font-family:'Manrope',sans-serif; display:flex; align-items:center; gap:6px; transition:all .22s; }
+  .btn-phone:hover { border-color:var(--black); }
+  .btn-phone::before { content:'📞'; font-size:11px; }
+
+  /* HERO */
+  .hero { min-height:100vh; padding:120px 48px 80px; display:grid; grid-template-columns:1fr 1fr; gap:48px; align-items:center; }
+  .hero-content { max-width:520px; }
+  .hero h1 { font-family:'Playfair Display',serif; font-size:clamp(34px,4.2vw,56px); font-weight:700; line-height:1.18; margin-bottom:20px; letter-spacing:-.02em; }
+  .hero p { font-size:14px; color:var(--gray-dark); line-height:1.75; margin-bottom:36px; max-width:360px; }
+  .btn-primary { display:inline-flex; align-items:center; gap:10px; padding:16px 32px; background:var(--black); color:var(--white); border:none; border-radius:100px; font-size:13px; font-weight:600; cursor:pointer; font-family:'Manrope',sans-serif; letter-spacing:.04em; transition:all .3s; }
+  .btn-primary:hover { background:#2E2E2C; transform:translateY(-2px); box-shadow:0 10px 28px rgba(0,0,0,.2); }
+  .btn-primary .arrow { transition:transform .2s; }
+  .btn-primary:hover .arrow { transform:translateX(4px); }
+
+  .hero-stats { display:flex; margin-top:56px; border:1px solid var(--gray-mid); border-radius:var(--radius); overflow:hidden; background:var(--white); box-shadow:0 2px 24px rgba(0,0,0,.07); }
+  .stat { flex:1; padding:22px; border-right:1px solid var(--gray-mid); display:flex; flex-direction:column; gap:4px; }
+  .stat:last-child { border-right:none; }
+  .stat-icon { width:32px; height:32px; border-radius:50%; background:var(--gray-light); display:flex; align-items:center; justify-content:center; font-size:14px; margin-bottom:6px; }
+  .stat-num { font-family:'Playfair Display',serif; font-size:36px; font-weight:700; letter-spacing:-.03em; display:flex; align-items:flex-start; gap:2px; }
+  .stat-num sup { font-size:15px; margin-top:6px; font-family:'Manrope',sans-serif; font-weight:700; }
+  .stat-label { font-size:11px; color:var(--gray-dark); line-height:1.4; max-width:100px; }
+
+  .hero-image { position:relative; height:600px; border-radius:20px; overflow:hidden; box-shadow:0 20px 60px rgba(0,0,0,.15); }
+  .hero-image img { width:100%; height:100%; object-fit:cover; display:block; }
+
+  /* SECTIONS */
+  section { padding:100px 48px; }
+
+  /* TECH */
+  .tech-section { background:var(--gray-light); display:grid; grid-template-columns:1fr 1fr; gap:80px; align-items:center; }
+  .tech-illustration { width:100%; aspect-ratio:1.3; border-radius:16px; overflow:hidden; }
+  .tech-illustration img { width:100%; height:100%; object-fit:cover; display:block; }
+  .tech-left h2 { font-family:'Playfair Display',serif; font-size:clamp(26px,2.8vw,40px); font-weight:700; line-height:1.2; margin-bottom:20px; }
+  .tech-left p { font-size:14px; color:var(--gray-dark); line-height:1.75; max-width:380px; margin-bottom:32px; }
+  .tech-cards { display:flex; flex-direction:column; gap:14px; }
+  .tech-card { background:var(--dark-card); color:var(--white); border-radius:var(--radius); padding:22px 24px; display:flex; align-items:flex-start; gap:16px; transition:transform .22s; }
+  .tech-card:hover { transform:translateX(6px); }
+  .tech-card-icon { width:52px; height:52px; border-radius:10px; background:#2A2A28; display:flex; align-items:center; justify-content:center; font-size:22px; flex-shrink:0; }
+  .tech-card h4 { font-size:14px; font-weight:700; margin-bottom:4px; }
+  .tech-card p { font-size:12px; color:#9E9B96; line-height:1.55; }
+
+  /* CATALOG */
+  .catalog-section { background:var(--white); }
+  .catalog-header { display:flex; justify-content:space-between; align-items:flex-end; margin-bottom:40px; }
+  .catalog-header h2 { font-family:'Playfair Display',serif; font-size:clamp(26px,2.8vw,40px); font-weight:700; line-height:1.2; }
+  .catalog-tag { text-align:right; font-size:12px; color:var(--gray-dark); line-height:1.5; }
+  .catalog-tag strong { display:block; color:var(--black); font-size:13px; margin-bottom:2px; }
+  .catalog-tag em { color:#C8865A; font-style:normal; font-weight:600; }
+  .catalog-grid { display:grid; grid-template-columns:repeat(4,1fr); gap:16px; margin-bottom:32px; }
+  .house-card { border-radius:16px; overflow:hidden; position:relative; aspect-ratio:.82; cursor:pointer; transition:transform .3s; background:#2A3228; }
+  .house-card:hover { transform:scale(1.02); }
+  .house-card img { width:100%; height:100%; object-fit:cover; display:block; }
+  .house-card-overlay { position:absolute; bottom:0; left:0; right:0; background:linear-gradient(to top,rgba(0,0,0,.82) 0%,transparent 100%); padding:28px 18px 18px; color:var(--white); }
+  .house-card-overlay h4 { font-size:13px; font-weight:700; margin-bottom:4px; }
+  .house-card-overlay p { font-size:11px; opacity:.8; }
+  .catalog-footer { display:flex; justify-content:space-between; align-items:center; }
+  .catalog-nav { display:flex; gap:8px; }
+  .nav-btn { width:40px; height:40px; border-radius:50%; border:1.5px solid var(--gray-mid); background:transparent; cursor:pointer; font-size:14px; display:flex; align-items:center; justify-content:center; transition:all .2s; }
+  .nav-btn:hover { background:var(--black); color:var(--white); border-color:var(--black); }
+
+  /* PAYMENT */
+  .payment-section { background:var(--gray-light); }
+  .payment-section h2 { font-family:'Playfair Display',serif; font-size:clamp(26px,2.8vw,40px); font-weight:700; text-align:center; margin-bottom:48px; }
+  .payment-grid { display:grid; grid-template-columns:repeat(4,1fr); gap:14px; }
+  .payment-card { background:var(--white); border-radius:16px; padding:28px 24px 60px; position:relative; transition:transform .22s,box-shadow .22s; }
+  .payment-card:hover { transform:translateY(-4px); box-shadow:0 12px 32px rgba(0,0,0,.09); }
+  .payment-card:nth-child(2) { background:var(--dark-card); color:var(--white); }
+  .payment-card h4 { font-size:15px; font-weight:700; margin-bottom:12px; }
+  .payment-card:nth-child(2) h4 { color:var(--white); }
+  .payment-card p { font-size:12px; color:var(--gray-dark); line-height:1.65; }
+  .payment-card:nth-child(2) p { color:#9E9B96; }
+  .payment-card-arrow { position:absolute; bottom:24px; right:24px; width:32px; height:32px; border-radius:50%; background:var(--gray-light); display:flex; align-items:center; justify-content:center; font-size:13px; }
+  .payment-card:nth-child(2) .payment-card-arrow { background:#2A2A28; color:var(--white); }
+
+  /* STEPS */
+  .steps-section { background:var(--white); }
+  .steps-section h2 { font-family:'Playfair Display',serif; font-size:clamp(26px,2.8vw,40px); font-weight:700; text-align:center; margin-bottom:60px; }
+  .steps-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:48px; }
+  .step { display:flex; flex-direction:column; align-items:flex-start; position:relative; }
+  .step::after { content:''; position:absolute; top:28px; right:-24px; width:48px; height:1px; background:var(--gray-mid); }
+  .step:last-child::after { display:none; }
+  .step-num { width:56px; height:56px; border-radius:50%; background:var(--gray-light); display:flex; align-items:center; justify-content:center; font-family:'Playfair Display',serif; font-size:22px; font-weight:700; color:var(--gray-dark); margin-bottom:20px; }
+  .step h4 { font-size:15px; font-weight:700; margin-bottom:10px; }
+  .step p { font-size:13px; color:var(--gray-dark); line-height:1.7; }
+
+  /* CTA */
+  .cta-section { background:var(--black); color:var(--white); text-align:center; padding:80px 48px; }
+  .cta-section h2 { font-family:'Playfair Display',serif; font-size:clamp(28px,3vw,44px); font-weight:700; margin-bottom:16px; }
+  .cta-section p { font-size:14px; color:#9E9B96; margin-bottom:36px; max-width:420px; margin-left:auto; margin-right:auto; line-height:1.7; }
+  .btn-white { display:inline-flex; align-items:center; gap:10px; padding:16px 36px; background:var(--white); color:var(--black); border:none; border-radius:100px; font-size:13px; font-weight:700; cursor:pointer; font-family:'Manrope',sans-serif; letter-spacing:.04em; transition:all .3s; }
+  .btn-white:hover { background:var(--gray-light); transform:translateY(-2px); box-shadow:0 10px 28px rgba(255,255,255,.12); }
+
+  /* FOOTER */
+  footer { background:#0A0A09; color:var(--white); padding:60px 48px 36px; }
+  .footer-top { display:flex; justify-content:space-between; align-items:flex-start; padding-bottom:40px; border-bottom:1px solid #222220; margin-bottom:28px; }
+  .footer-logo { font-family:'Manrope',sans-serif; font-weight:700; font-size:14px; letter-spacing:.1em; text-transform:uppercase; line-height:1.3; }
+  .footer-logo span { display:block; font-weight:300; }
+  .footer-links { display:flex; gap:56px; }
+  .footer-links ul { list-style:none; display:flex; flex-direction:column; gap:12px; }
+  .footer-links ul li a { text-decoration:none; color:#9E9B96; font-size:13px; transition:color .2s; }
+  .footer-links ul li a:hover { color:var(--white); }
+  .footer-contact p { font-size:11px; color:#6A6A68; margin-bottom:8px; letter-spacing:.06em; text-transform:uppercase; }
+  .footer-contact strong { font-size:18px; font-weight:700; }
+  .footer-bottom { display:flex; justify-content:space-between; align-items:center; }
+  .footer-bottom p { font-size:12px; color:#4A4A48; }
+
+  /* ANIMATIONS */
+  .fade-up { opacity:0; transform:translateY(28px); transition:opacity .65s ease,transform .65s ease; }
+  .fade-up.visible { opacity:1; transform:translateY(0); }
+  .d1 { transition-delay:.1s; } .d2 { transition-delay:.2s; } .d3 { transition-delay:.3s; } .d4 { transition-delay:.4s; }
+
+  @media (max-width:1024px) {
+    .catalog-grid { grid-template-columns:repeat(2,1fr); }
+    .payment-grid { grid-template-columns:repeat(2,1fr); }
+  }
+  @media (max-width:768px) {
+    nav { padding:16px 20px; }
+    nav ul,.btn-phone { display:none; }
+    .hero { grid-template-columns:1fr; padding:100px 20px 60px; gap:32px; }
+    .hero-image { height:300px; }
+    .tech-section { grid-template-columns:1fr; padding:60px 20px; gap:36px; }
+    section { padding:60px 20px; }
+    .catalog-grid { grid-template-columns:repeat(2,1fr); gap:10px; }
+    .steps-grid { grid-template-columns:1fr; gap:32px; }
+    .step::after { display:none; }
+    .footer-top { flex-direction:column; gap:24px; }
+    .footer-links { display:none; }
+    .footer-bottom { flex-direction:column; gap:8px; text-align:center; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav id="navbar">
+  <div class="logo">Rangka<span>HOUSE</span></div>
+  <ul>
+    <li><a href="#projects">Proyek Kami</a></li>
+    <li><a href="#payment">Cara Pembayaran</a></li>
+    <li><a href="#contact">Kontak</a></li>
+  </ul>
+  <div class="nav-right">
+    <button class="btn-outline">Kirim Permintaan →</button>
+    <button class="btn-phone">+62 812-9999-8888</button>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-content fade-up">
+    <h1>Rumah Rangka Siap Huni mulai 100 m² dalam 2 Bulan</h1>
+    <p>Kami membangun rumah yang terencana dan ramah lingkungan dengan efisiensi termal tinggi untuk kenyamanan hidup keluarga Anda</p>
+    <button class="btn-primary">Kirim Permintaan <span class="arrow">→</span></button>
+    <div class="hero-stats">
+      <div class="stat fade-up d1">
+        <div class="stat-icon">🏗️</div>
+        <div class="stat-num"><span class="count-anim" data-target="65">0</span><sup>~</sup></div>
+        <div class="stat-label">hari rata-rata waktu pembangunan</div>
+      </div>
+      <div class="stat fade-up d2">
+        <div class="stat-icon">🛡️</div>
+        <div class="stat-num"><span class="count-anim" data-target="7">0</span><sup>+</sup></div>
+        <div class="stat-label">tahun garansi pada rumah terbangun</div>
+      </div>
+      <div class="stat fade-up d3">
+        <div class="stat-icon">🏠</div>
+        <div class="stat-num"><span class="count-anim" data-target="180">0</span><sup>+</sup></div>
+        <div class="stat-label">rumah telah dibangun sejak 2013</div>
+      </div>
+    </div>
+  </div>
+  <div class="hero-image fade-up d2">
+    <img src="https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?w=900&q=80&auto=format&fit=crop" alt="Rumah modern eksterior kayu">
+  </div>
+</section>
+
+<!-- TECH -->
+<section class="tech-section" id="projects">
+  <div class="fade-up">
+    <div class="tech-illustration">
+      <img src="https://images.unsplash.com/photo-1503387762-592deb58ef4e?w=700&q=80&auto=format&fit=crop" alt="Konstruksi rangka bangunan">
+    </div>
+  </div>
+  <div>
+    <div class="tech-left fade-up" style="margin-bottom:36px">
+      <h2>Kami Membangun Rumah dengan Teknologi Rangka</h2>
+      <p>Rumah dan villa yang dibangun dengan teknologi rangka telah mendapat pengakuan luas di seluruh dunia. Beberapa di antaranya telah berdiri kokoh selama berabad-abad lamanya.</p>
+    </div>
+    <div class="tech-cards">
+      <div class="tech-card fade-up d1">
+        <div class="tech-card-icon">🏗️</div>
+        <div><h4>Kekuatan Tinggi</h4><p>Tidak rentan terhadap retak dan deformasi struktural</p></div>
+      </div>
+      <div class="tech-card fade-up d2">
+        <div class="tech-card-icon">🌡️</div>
+        <div><h4>Isolasi Termal</h4><p>Cepat hangat dan mempertahankan suhu ruangan lebih lama</p></div>
+      </div>
+      <div class="tech-card fade-up d3">
+        <div class="tech-card-icon">📐</div>
+        <div><h4>Tanpa Penyusutan</h4><p>Bisa langsung ditempati setelah proses finishing selesai</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CATALOG -->
+<section class="catalog-section" id="catalog">
+  <div class="catalog-header fade-up">
+    <h2>Katalog Proyek Kami<br>Tahun 2024</h2>
+    <div class="catalog-tag">
+      <strong>Teknologi rangka pembangunan<br>rumah di Indonesia</strong>
+      <em>sedang naik daun</em>
+    </div>
+  </div>
+  <div class="catalog-grid">
+    <div class="house-card fade-up d1">
+      <img src="https://images.unsplash.com/photo-1600585154340-be6161a56a0c?w=600&q=80&auto=format&fit=crop" alt="Rumah Rangka 77m²">
+      <div class="house-card-overlay"><h4>Rumah Rangka, 77m²</h4><p>harga: mulai Rp 850.000.000</p></div>
+    </div>
+    <div class="house-card fade-up d2">
+      <img src="https://images.unsplash.com/photo-1564013799919-ab600027ffc6?w=600&q=80&auto=format&fit=crop" alt="Rumah Rangka 94m²">
+      <div class="house-card-overlay"><h4>Rumah Rangka, 94m²</h4><p>harga: mulai Rp 1.050.000.000</p></div>
+    </div>
+    <div class="house-card fade-up d3">
+      <img src="https://images.unsplash.com/photo-1568605114967-8130f3a36994?w=600&q=80&auto=format&fit=crop" alt="Rumah Rangka 65m²">
+      <div class="house-card-overlay"><h4>Rumah Rangka, 65m²</h4><p>harga: mulai Rp 875.000.000</p></div>
+    </div>
+    <div class="house-card fade-up d4">
+      <img src="https://images.unsplash.com/photo-1583608205776-bfd35f0d9f83?w=600&q=80&auto=format&fit=crop" alt="Rumah Rangka 60m²">
+      <div class="house-card-overlay"><h4>Rumah Rangka, 60m²</h4><p>harga: mulai Rp 760.000.000</p></div>
+    </div>
+  </div>
+  <div class="catalog-footer fade-up">
+    <button class="btn-primary">Lihat Katalog →</button>
+    <div class="catalog-nav">
+      <button class="nav-btn">◀</button>
+      <button class="nav-btn">▶</button>
+    </div>
+  </div>
+</section>
+
+<!-- PAYMENT -->
+<section class="payment-section" id="payment">
+  <h2 class="fade-up">Kami Menawarkan Berbagai Cara Pembayaran</h2>
+  <div class="payment-grid">
+    <div class="payment-card fade-up d1">
+      <h4>Rumah dengan KPR</h4>
+      <p>Kami bekerja sama dengan beberapa bank terkemuka di Indonesia yang menyediakan cicilan KPR mulai dari bunga 5,5% per tahun</p>
+      <div class="payment-card-arrow">→</div>
+    </div>
+    <div class="payment-card fade-up d2">
+      <h4>Dana BPJS & Subsidi</h4>
+      <p>Jika Anda memiliki dana subsidi perumahan dari pemerintah, Anda dapat menggunakannya untuk biaya pembangunan rumah</p>
+      <div class="payment-card-arrow">→</div>
+    </div>
+    <div class="payment-card fade-up d3">
+      <h4>Subsidi Pemerintah</h4>
+      <p>Kami bekerja dengan berbagai program subsidi perumahan pemerintah. Hubungi tim kami untuk informasi lebih lanjut</p>
+      <div class="payment-card-arrow">→</div>
+    </div>
+    <div class="payment-card fade-up d4">
+      <h4>Transfer Bank</h4>
+      <p>Anda dapat menandatangani kontrak dengan perusahaan kami dan melakukan pembayaran melalui transfer bank</p>
+      <div class="payment-card-arrow">→</div>
+    </div>
+  </div>
+</section>
+
+<!-- STEPS -->
+<section class="steps-section">
+  <h2 class="fade-up">Tiga Langkah Menuju Rumah Baru</h2>
+  <div class="steps-grid">
+    <div class="step fade-up d1">
+      <div class="step-num">01</div>
+      <h4>Konsultasi & Perencanaan</h4>
+      <p>Diskusikan keinginan dan kebutuhan Anda, tentukan anggaran, dan dapatkan konsultasi profesional dari tim ahli kami</p>
+    </div>
+    <div class="step fade-up d2">
+      <div class="step-num">02</div>
+      <h4>Proses Pembangunan</h4>
+      <p>Tim spesialis kami akan melaksanakan pembangunan rumah rangka sesuai semua standar dan regulasi kualitas yang berlaku</p>
+    </div>
+    <div class="step fade-up d3">
+      <div class="step-num">03</div>
+      <h4>Finishing & Serah Terima</h4>
+      <p>Selesaikan semua pekerjaan finishing interior dan eksterior, lalu lakukan pengecekan akhir rumah baru Anda bersama kami</p>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section class="cta-section" id="contact">
+  <h2 class="fade-up">Siap Mewujudkan Rumah Impian Anda?</h2>
+  <p class="fade-up d1">Konsultasi gratis dengan tim kami dan dapatkan estimasi harga dalam 24 jam</p>
+  <button class="btn-white fade-up d2">Hubungi Kami Sekarang →</button>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-top">
+    <div class="footer-logo">Rangka<span>HOUSE</span></div>
+    <div class="footer-links">
+      <ul>
+        <li><a href="#">Proyek Kami</a></li>
+        <li><a href="#">Katalog Rumah</a></li>
+        <li><a href="#">Tentang Kami</a></li>
+      </ul>
+      <ul>
+        <li><a href="#">Cara Pembayaran</a></li>
+        <li><a href="#">Teknologi Rangka</a></li>
+        <li><a href="#">Blog</a></li>
+      </ul>
+    </div>
+    <div class="footer-contact">
+      <p>Hubungi Kami</p>
+      <strong>+62 812-9999-8888</strong>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <p>© 2024 RangkaHOUSE. Seluruh hak cipta dilindungi.</p>
+    <p>Kebijakan Privasi</p>
+  </div>
+</footer>
+
+<script>
+  // Scroll fade-up observer
+  const obs = new IntersectionObserver(entries => {
+    entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); });
+  }, { threshold: 0.1 });
+  document.querySelectorAll('.fade-up').forEach(el => obs.observe(el));
+
+  // Hero visible on load
+  setTimeout(() => {
+    document.querySelectorAll('.hero .fade-up, .hero-stats .fade-up').forEach(el => el.classList.add('visible'));
+  }, 120);
+
+  // Counter animation
+  function animateCount(el, target) {
+    let cur = 0;
+    const step = Math.max(1, Math.ceil(target / 80));
+    const t = setInterval(() => {
+      cur = Math.min(cur + step, target);
+      el.textContent = cur;
+      if (cur >= target) clearInterval(t);
+    }, 20);
+  }
+  const statsObs = new IntersectionObserver(entries => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        e.target.querySelectorAll('.count-anim').forEach(el => animateCount(el, +el.dataset.target));
+        statsObs.unobserve(e.target);
+      }
+    });
+  }, { threshold: 0.4 });
+  const statsEl = document.querySelector('.hero-stats');
+  if (statsEl) statsObs.observe(statsEl);
+
+  // Nav shadow on scroll
+  window.addEventListener('scroll', () => {
+    document.getElementById('navbar').style.boxShadow =
+      window.scrollY > 60 ? '0 2px 20px rgba(0,0,0,.08)' : 'none';
+  });
+</script>
+</body>
+</html>
